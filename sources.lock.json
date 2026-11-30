@@ -1,0 +1,34 @@
+{
+  "at": [
+    {
+      "id": "AT-USTG-1994-VAT-STANDARD",
+      "official_authority": "Bundesministerium für Finanzen (BMF)",
+      "url": "https://www.bmf.gv.at/themen/steuern/umsatzsteuer/steuersaetze.html",
+      "retrieved_at": "2026-11-30",
+      "jurisdiction": "AT"
+    },
+    {
+      "id": "AT-USTG-1994-INVOICE-UID",
+      "official_authority": "Wirtschaftskammer Österreich (WKO)",
+      "url": "https://www.wko.at/steuern/rechnungsmerkmale-leitfaden",
+      "retrieved_at": "2026-11-30",
+      "jurisdiction": "AT"
+    },
+    {
+      "id": "AT-RKSV-2015-CASH-REGISTER",
+      "official_authority": "Rechtsinformationssystem des Bundes (RIS)",
+      "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20009390",
+      "retrieved_at": "2026-11-30",
+      "jurisdiction": "AT"
+    }
+  ],
+  "global": [
+    {
+      "id": "GLOBAL-BASE-VAT",
+      "official_authority": "World Wide Web Consortium (W3C)",
+      "url": "https://www.w3.org/TR/payment-request/",
+      "retrieved_at": "2026-11-30",
+      "jurisdiction": "GLOBAL"
+    }
+  ]
+}

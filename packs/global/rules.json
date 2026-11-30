@@ -1,0 +1,24 @@
+[
+  {
+    "id": "GLOBAL-BASE-VAT",
+    "domain": "tax",
+    "what_it_decides": "Standard global default VAT fallback when no specific country tax regime is configured.",
+    "values": {
+      "standard_rate": 0.0,
+      "currency": "USD"
+    },
+    "source_url": "https://www.w3.org/TR/payment-request/",
+    "checked_on": "2026-11-30"
+  },
+  {
+    "id": "GLOBAL-BASE-INVOICE",
+    "domain": "invoicing",
+    "what_it_decides": "Default commercial transaction threshold with no mandatory tax registration identifier requirement.",
+    "values": {
+      "small_invoice_max": 0.0,
+      "require_uid": false
+    },
+    "source_url": "https://www.iso20022.org/",
+    "checked_on": "2026-11-30"
+  }
+]
