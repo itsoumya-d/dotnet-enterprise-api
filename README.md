@@ -112,3 +112,30 @@ This is a focused sample built to make a specific claim verifiable: a working AS
 ## CI
 
 `.github/workflows/ci.yml` runs on every push and pull request: `dotnet restore`, `dotnet build --configuration Release --no-restore`, `dotnet test --no-build --configuration Release`.
+
+## Country Packs & Statutory Invoicing Compliance
+
+OrdersApi supports modular statutory compliance rule packs loaded dynamically by ISO country code (`packs/{country}/rules.json`).
+
+### Covered Countries
+
+| Country Code | Jurisdiction | Standard VAT Rate | Small-Invoice Threshold (UID required) | Statutory Framework | Rules As Of |
+|---|---|---|---|---|---|
+| `at` | Austria | 20% | EUR 400.00 | UStG 1994 § 10, § 11, RKSV | 2026-11-30 |
+| `global` | Baseline Global | 0% | None | W3C / ISO 20022 fallback | 2026-11-30 |
+
+*Not legal or tax advice - check the official source.* Canonical government and tax authority sources are locked in `sources.lock.json`.
+
+### Endpoints
+
+- `GET /api/countryrules`: List supported country codes.
+- `GET /api/countryrules/{country}`: Retrieve full statutory rule pack JSON.
+- `POST /api/countryrules/evaluate`: Evaluate order payload against country-specific statutory rules.
+
+```bash
+# Example: Evaluate Austrian order compliance
+curl -X POST http://localhost:5000/api/countryrules/evaluate \
+  -H "Content-Type: application/json" \
+  -d '{"countryCode": "at", "netAmount": 350.0, "uidNumber": "ATU12345678"}'
+```
+

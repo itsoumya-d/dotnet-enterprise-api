@@ -1,0 +1,35 @@
+[
+  {
+    "id": "AT-USTG-1994-VAT-STANDARD",
+    "domain": "tax",
+    "what_it_decides": "Standard Austrian value-added tax (Umsatzsteuer) rate of 20% applicable to commercial supply of goods and services.",
+    "values": {
+      "standard_rate": 0.20,
+      "currency": "EUR"
+    },
+    "source_url": "https://www.bmf.gv.at/themen/steuern/umsatzsteuer/steuersaetze.html",
+    "checked_on": "2026-11-30"
+  },
+  {
+    "id": "AT-USTG-1994-INVOICE-UID",
+    "domain": "invoicing",
+    "what_it_decides": "Invoices exceeding EUR 400 gross require mandatory Austrian UID (Umsatzsteuer-Identifikationsnummer) validation pursuant to UStG 1994 Section 11.",
+    "values": {
+      "small_invoice_max_eur": 400.0,
+      "require_uid": true
+    },
+    "source_url": "https://www.wko.at/steuern/rechnungsmerkmale-leitfaden",
+    "checked_on": "2026-11-30"
+  },
+  {
+    "id": "AT-RKSV-2015-CASH-REGISTER",
+    "domain": "audit",
+    "what_it_decides": "Registrierkassensicherheitsverordnung (RKSV) compliance flag requiring cryptographic receipt chain signing for cash and electronic point-of-sale transactions.",
+    "values": {
+      "require_rksv_qr_signature": true,
+      "dep_export_supported": true
+    },
+    "source_url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20009390",
+    "checked_on": "2026-11-30"
+  }
+]
