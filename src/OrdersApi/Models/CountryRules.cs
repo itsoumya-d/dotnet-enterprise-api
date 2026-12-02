@@ -20,7 +20,8 @@ public record OrderComplianceRequest(
     string CountryCode,
     decimal NetAmount,
     string? UidNumber = null,
-    string? Currency = null
+    string? Currency = null,
+    string? RegionCode = null
 );
 
 public record RuleEvaluationResult(

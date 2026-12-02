@@ -42,7 +42,7 @@ public class CountryRulesController(ICountryRuleService ruleService) : Controlle
 
         try
         {
-            var result = ruleService.EvaluateOrder(request.CountryCode, request.NetAmount, request.UidNumber);
+            var result = ruleService.EvaluateOrder(request.CountryCode, request.NetAmount, request.UidNumber, request.RegionCode);
             return Ok(result);
         }
         catch (ArgumentException ex)

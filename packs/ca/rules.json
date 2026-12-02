@@ -1,0 +1,52 @@
+[
+  {
+    "id": "CA-ETA-GST-FEDERAL-RATE",
+    "domain": "tax",
+    "what_it_decides": "Federal Goods and Services Tax (5% GST) and Harmonized Sales Tax (HST) rates by Canadian province or territory under place-of-supply rules.",
+    "values": {
+      "standard_rate": 0.05,
+      "currency": "CAD",
+      "provincial_hst_rates": {
+        "AB": 0.05,
+        "BC": 0.05,
+        "MB": 0.05,
+        "NB": 0.15,
+        "NL": 0.15,
+        "NT": 0.05,
+        "NS": 0.14,
+        "NU": 0.05,
+        "ON": 0.13,
+        "PE": 0.15,
+        "QC": 0.05,
+        "SK": 0.05,
+        "YT": 0.05
+      }
+    },
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate.html",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "id": "CA-ETA-ITC-DOC-THRESHOLD",
+    "domain": "invoicing",
+    "what_it_decides": "CRA Input Tax Credit documentary requirements: sales of CAD 100.00 or more require the supplier GST/HST registration number, and sales of CAD 500.00 or more require full buyer, description, and payment-terms details.",
+    "values": {
+      "require_tax_id_at_or_above_gross": 100.0,
+      "full_invoice_details_min_cad": 500.0,
+      "require_tax_id": true,
+      "currency": "CAD"
+    },
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/calculate-prepare-report/input-tax-credit.html#dcmts_rqrd",
+    "checked_on": "2026-12-02"
+  },
+  {
+    "id": "CA-ETA-SMALL-SUPPLIER-THRESHOLD",
+    "domain": "registration",
+    "what_it_decides": "Small supplier threshold of CAD 30,000 in worldwide taxable supplies over a single calendar quarter or four consecutive calendar quarters for most businesses.",
+    "values": {
+      "registration_threshold_cad": 30000.0,
+      "measurement_window": "single_quarter_or_four_consecutive_quarters"
+    },
+    "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/when-register-charge.html",
+    "checked_on": "2026-12-02"
+  }
+]

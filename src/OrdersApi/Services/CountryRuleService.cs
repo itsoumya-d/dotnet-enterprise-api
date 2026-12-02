@@ -7,12 +7,13 @@ public interface ICountryRuleService
 {
     CountryRulePack GetPack(string countryCode);
     RuleEvaluationResult EvaluateOrder(string countryCode, decimal netAmount, string? uidNumber = null);
+    RuleEvaluationResult EvaluateOrder(string countryCode, decimal netAmount, string? uidNumber, string? regionCode);
     IReadOnlyList<string> GetSupportedCountries();
 }
 
 public class CountryRuleService : ICountryRuleService
 {
-    private static readonly string[] Supported = ["global", "at"];
+    private static readonly string[] Supported = ["global", "at", "ca"];
     private readonly string _packsRoot;
 
     public CountryRuleService()
@@ -52,50 +53,75 @@ public class CountryRuleService : ICountryRuleService
     }
 
     public RuleEvaluationResult EvaluateOrder(string countryCode, decimal netAmount, string? uidNumber = null)
+        => EvaluateOrder(countryCode, netAmount, uidNumber, regionCode: null);
+
+    public RuleEvaluationResult EvaluateOrder(string countryCode, decimal netAmount, string? uidNumber, string? regionCode)
     {
         var pack = GetPack(countryCode);
         decimal taxRate = 0m;
-        decimal smallInvoiceThreshold = 0m;
-        bool requireUidAboveThreshold = false;
+        decimal? smallInvoiceExclusiveMax = null;
+        decimal? taxIdRequiredInclusiveMin = null;
+        bool requireTaxId = false;
+        string currency = "EUR";
+        var provincialRates = new Dictionary<string, decimal>(StringComparer.OrdinalIgnoreCase);
         var appliedRules = new List<string>();
         var violations = new List<string>();
 
         foreach (var rule in pack.Rules)
         {
             appliedRules.Add(rule.Id);
-            if (rule.Values.TryGetValue("standard_rate", out var rVal))
-            {
-                if (rVal is JsonElement je && je.TryGetDecimal(out var d))
-                    taxRate = d;
-                else if (decimal.TryParse(rVal?.ToString(), out var parsedRate))
-                    taxRate = parsedRate;
-            }
+            if (TryReadDecimal(rule.Values, "standard_rate", out var rate))
+                taxRate = rate;
 
-            if (rule.Values.TryGetValue("small_invoice_max_eur", out var threshVal))
-            {
-                if (threshVal is JsonElement jethresh && jethresh.TryGetDecimal(out var t))
-                    smallInvoiceThreshold = t;
-                else if (decimal.TryParse(threshVal?.ToString(), out var parsedThresh))
-                    smallInvoiceThreshold = parsedThresh;
-            }
+            if (rule.Values.TryGetValue("currency", out var curObj) && curObj != null)
+                currency = curObj.ToString() ?? currency;
 
-            if (rule.Values.TryGetValue("require_uid", out var uidReq))
+            if (TryReadDecimal(rule.Values, "small_invoice_max_eur", out var atThresh))
+                smallInvoiceExclusiveMax = atThresh;
+
+            if (TryReadDecimal(rule.Values, "require_tax_id_at_or_above_gross", out var caThresh))
+                taxIdRequiredInclusiveMin = caThresh;
+
+            if (TryReadBool(rule.Values, "require_uid", out var reqUid))
+                requireTaxId = reqUid;
+
+            if (TryReadBool(rule.Values, "require_tax_id", out var reqCaTaxId))
+                requireTaxId = reqCaTaxId;
+
+            if (rule.Values.TryGetValue("provincial_hst_rates", out var regionObj) && regionObj is JsonElement je && je.ValueKind == JsonValueKind.Object)
             {
-                if (uidReq is JsonElement jeuid && (jeuid.ValueKind == JsonValueKind.True || jeuid.ValueKind == JsonValueKind.False))
-                    requireUidAboveThreshold = jeuid.GetBoolean();
-                else if (bool.TryParse(uidReq?.ToString(), out var parsedUid))
-                    requireUidAboveThreshold = parsedUid;
+                foreach (var prop in je.EnumerateObject())
+                {
+                    if (prop.Value.TryGetDecimal(out var regRate))
+                        provincialRates[prop.Name.ToUpperInvariant()] = regRate;
+                }
+            }
+        }
+
+        if (!string.IsNullOrWhiteSpace(regionCode))
+        {
+            var normalizedRegion = regionCode.Trim().ToUpperInvariant();
+            if (provincialRates.Count == 0 || !provincialRates.TryGetValue(normalizedRegion, out taxRate))
+            {
+                throw new ArgumentException(
+                    $"Unsupported region code '{regionCode}' for country '{pack.CountryCode}'.",
+                    nameof(regionCode)
+                );
             }
         }
 
         var taxAmount = Math.Round(netAmount * taxRate, 2);
         var grossAmount = netAmount + taxAmount;
 
-        if (requireUidAboveThreshold && grossAmount > smallInvoiceThreshold)
+        if (requireTaxId && string.IsNullOrWhiteSpace(uidNumber))
         {
-            if (string.IsNullOrWhiteSpace(uidNumber))
+            if (smallInvoiceExclusiveMax.HasValue && grossAmount > smallInvoiceExclusiveMax.Value)
             {
-                violations.Add($"Gross order amount EUR {grossAmount:F2} exceeds small-invoice threshold EUR {smallInvoiceThreshold:F2} pursuant to UStG 1994 § 11; Austrian UID number is required.");
+                violations.Add($"Gross order amount {currency} {grossAmount:F2} exceeds small-invoice threshold {currency} {smallInvoiceExclusiveMax.Value:F2} pursuant to UStG 1994 § 11; Austrian UID number is required.");
+            }
+            else if (taxIdRequiredInclusiveMin.HasValue && grossAmount >= taxIdRequiredInclusiveMin.Value)
+            {
+                violations.Add($"Gross order amount {currency} {grossAmount:F2} meets or exceeds CRA documentary threshold {currency} {taxIdRequiredInclusiveMin.Value:F2}; supplier GST/HST registration number is required.");
             }
         }
 
@@ -110,6 +136,32 @@ public class CountryRuleService : ICountryRuleService
             appliedRules,
             violations
         );
+    }
+
+    private static bool TryReadDecimal(Dictionary<string, object> values, string key, out decimal result)
+    {
+        result = 0m;
+        if (!values.TryGetValue(key, out var raw) || raw == null)
+            return false;
+        if (raw is JsonElement je && je.TryGetDecimal(out var d))
+        {
+            result = d;
+            return true;
+        }
+        return decimal.TryParse(raw.ToString(), out result);
+    }
+
+    private static bool TryReadBool(Dictionary<string, object> values, string key, out bool result)
+    {
+        result = false;
+        if (!values.TryGetValue(key, out var raw) || raw == null)
+            return false;
+        if (raw is JsonElement je && (je.ValueKind == JsonValueKind.True || je.ValueKind == JsonValueKind.False))
+        {
+            result = je.GetBoolean();
+            return true;
+        }
+        return bool.TryParse(raw.ToString(), out result);
     }
 
     private static string ResolvePacksDirectory()
