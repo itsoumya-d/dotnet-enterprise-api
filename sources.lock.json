@@ -22,6 +22,29 @@
       "jurisdiction": "AT"
     }
   ],
+  "ca": [
+    {
+      "id": "CA-ETA-GST-FEDERAL-RATE",
+      "official_authority": "Canada Revenue Agency (CRA)",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate.html",
+      "retrieved_at": "2026-12-02",
+      "jurisdiction": "CA"
+    },
+    {
+      "id": "CA-ETA-ITC-DOC-THRESHOLD",
+      "official_authority": "Canada Revenue Agency (CRA)",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/calculate-prepare-report/input-tax-credit.html#dcmts_rqrd",
+      "retrieved_at": "2026-12-02",
+      "jurisdiction": "CA"
+    },
+    {
+      "id": "CA-ETA-SMALL-SUPPLIER-THRESHOLD",
+      "official_authority": "Canada Revenue Agency (CRA)",
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/when-register-charge.html",
+      "retrieved_at": "2026-12-02",
+      "jurisdiction": "CA"
+    }
+  ],
   "global": [
     {
       "id": "GLOBAL-BASE-VAT",

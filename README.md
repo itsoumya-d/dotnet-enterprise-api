@@ -119,23 +119,34 @@ OrdersApi supports modular statutory compliance rule packs loaded dynamically by
 
 ### Covered Countries
 
-| Country Code | Jurisdiction | Standard VAT Rate | Small-Invoice Threshold (UID required) | Statutory Framework | Rules As Of |
+| Country Code | Jurisdiction | Standard Tax Rate | Invoice Tax-ID Threshold | Statutory Framework | Rules As Of |
 |---|---|---|---|---|---|
-| `at` | Austria | 20% | EUR 400.00 | UStG 1994 § 10, § 11, RKSV | 2026-11-30 |
+| `at` | Austria | 20% VAT | > EUR 400.00 | UStG 1994 § 10, § 11, RKSV | 2026-11-30 |
+| `ca` | Canada | 5% GST (13%–15% HST by province) | >= CAD 100.00 | Excise Tax Act (CRA GST/HST & ITC rules) | 2026-12-02 |
 | `global` | Baseline Global | 0% | None | W3C / ISO 20022 fallback | 2026-11-30 |
 
-*Not legal or tax advice - check the official source.* Canonical government and tax authority sources are locked in `sources.lock.json`.
+*Rules as of 2026-12-02.* *Not legal or tax advice - check the official source.* Canonical government and tax authority sources are locked in `sources.lock.json`.
+
+### Not covered yet
+
+- Provincial sales taxes (BC PST, Manitoba RST, Saskatchewan PST) and Revenu Québec QST rules (published on separate provincial revenue authority portals).
+- CRA Quick Method of accounting, Special Quick Method for public service bodies, and sector-specific zero-rated/exempt supply schedules.
 
 ### Endpoints
 
 - `GET /api/countryrules`: List supported country codes.
 - `GET /api/countryrules/{country}`: Retrieve full statutory rule pack JSON.
-- `POST /api/countryrules/evaluate`: Evaluate order payload against country-specific statutory rules.
+- `POST /api/countryrules/evaluate`: Evaluate order payload against country-specific statutory rules (`countryCode`, `netAmount`, optional `uidNumber` and `regionCode`).
 
 ```bash
 # Example: Evaluate Austrian order compliance
 curl -X POST http://localhost:5000/api/countryrules/evaluate \
   -H "Content-Type: application/json" \
   -d '{"countryCode": "at", "netAmount": 350.0, "uidNumber": "ATU12345678"}'
+
+# Example: Evaluate Canadian order compliance (Ontario 13% HST)
+curl -X POST http://localhost:5000/api/countryrules/evaluate \
+  -H "Content-Type: application/json" \
+  -d '{"countryCode": "ca", "netAmount": 1000.0, "uidNumber": "123456789RT0001", "regionCode": "ON"}'
 ```
 
