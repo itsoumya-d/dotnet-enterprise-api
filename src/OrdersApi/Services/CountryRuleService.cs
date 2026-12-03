@@ -13,7 +13,7 @@ public interface ICountryRuleService
 
 public class CountryRuleService : ICountryRuleService
 {
-    private static readonly string[] Supported = ["global", "at", "ca"];
+    private static readonly string[] Supported = ["global", "at", "ca", "sg"];
     private readonly string _packsRoot;
 
     public CountryRuleService()
@@ -61,6 +61,7 @@ public class CountryRuleService : ICountryRuleService
         decimal taxRate = 0m;
         decimal? smallInvoiceExclusiveMax = null;
         decimal? taxIdRequiredInclusiveMin = null;
+        decimal? simplifiedInvoiceMaxSgd = null;
         bool requireTaxId = false;
         string currency = "EUR";
         var provincialRates = new Dictionary<string, decimal>(StringComparer.OrdinalIgnoreCase);
@@ -81,6 +82,9 @@ public class CountryRuleService : ICountryRuleService
 
             if (TryReadDecimal(rule.Values, "require_tax_id_at_or_above_gross", out var caThresh))
                 taxIdRequiredInclusiveMin = caThresh;
+
+            if (TryReadDecimal(rule.Values, "simplified_invoice_max_sgd", out var sgThresh))
+                simplifiedInvoiceMaxSgd = sgThresh;
 
             if (TryReadBool(rule.Values, "require_uid", out var reqUid))
                 requireTaxId = reqUid;
@@ -122,6 +126,13 @@ public class CountryRuleService : ICountryRuleService
             else if (taxIdRequiredInclusiveMin.HasValue && grossAmount >= taxIdRequiredInclusiveMin.Value)
             {
                 violations.Add($"Gross order amount {currency} {grossAmount:F2} meets or exceeds CRA documentary threshold {currency} {taxIdRequiredInclusiveMin.Value:F2}; supplier GST/HST registration number is required.");
+            }
+            else if (simplifiedInvoiceMaxSgd.HasValue)
+            {
+                var docType = grossAmount > simplifiedInvoiceMaxSgd.Value
+                    ? $"full Tax Invoice (gross {currency} {grossAmount:F2} exceeds simplified-invoice limit {currency} {simplifiedInvoiceMaxSgd.Value:F2})"
+                    : "Simplified Tax Invoice";
+                violations.Add($"Supplier GST registration number is required on a Singapore IRAS {docType}.");
             }
         }
 
