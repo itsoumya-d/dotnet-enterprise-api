@@ -1,0 +1,36 @@
+[
+  {
+    "id": "SG-IRAS-GST-STANDARD-RATE",
+    "domain": "tax",
+    "what_it_decides": "Singapore prevailing Goods and Services Tax (GST) standard rate of 9% on taxable supplies of goods and services in SGD.",
+    "values": {
+      "standard_rate": 0.09,
+      "currency": "SGD"
+    },
+    "source_url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/current-gst-rates",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "id": "SG-IRAS-TAX-INVOICE-SIMPLIFIED",
+    "domain": "invoicing",
+    "what_it_decides": "IRAS GST invoicing documentary rules: a supplier's GST registration number is required on tax invoices; a simplified tax invoice may be issued instead of a full tax invoice when total payable including GST does not exceed SGD 1,000.00.",
+    "values": {
+      "simplified_invoice_max_sgd": 1000.0,
+      "require_tax_id": true,
+      "currency": "SGD"
+    },
+    "source_url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/invoicing-price-display-and-record-keeping/invoicing-customers",
+    "checked_on": "2026-12-03"
+  },
+  {
+    "id": "SG-IRAS-GST-REGISTRATION-THRESHOLD",
+    "domain": "registration",
+    "what_it_decides": "Compulsory GST registration threshold of SGD 1,000,000 in annual taxable turnover under either the retrospective calendar-year view or prospective 12-month view.",
+    "values": {
+      "compulsory_registration_threshold_sgd": 1000000.0,
+      "currency": "SGD"
+    },
+    "source_url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-registration-deregistration/do-i-need-to-register-for-gst",
+    "checked_on": "2026-12-03"
+  }
+]

@@ -53,5 +53,28 @@
       "retrieved_at": "2026-11-30",
       "jurisdiction": "GLOBAL"
     }
+  ],
+  "sg": [
+    {
+      "id": "SG-IRAS-GST-STANDARD-RATE",
+      "official_authority": "Inland Revenue Authority of Singapore (IRAS)",
+      "url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/current-gst-rates",
+      "retrieved_at": "2026-12-03",
+      "jurisdiction": "SG"
+    },
+    {
+      "id": "SG-IRAS-TAX-INVOICE-SIMPLIFIED",
+      "official_authority": "Inland Revenue Authority of Singapore (IRAS)",
+      "url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/invoicing-price-display-and-record-keeping/invoicing-customers",
+      "retrieved_at": "2026-12-03",
+      "jurisdiction": "SG"
+    },
+    {
+      "id": "SG-IRAS-GST-REGISTRATION-THRESHOLD",
+      "official_authority": "Inland Revenue Authority of Singapore (IRAS)",
+      "url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-registration-deregistration/do-i-need-to-register-for-gst",
+      "retrieved_at": "2026-12-03",
+      "jurisdiction": "SG"
+    }
   ]
 }

@@ -184,4 +184,87 @@ public class CountryPackTests : IDisposable
         Assert.True(result.IsCompliant);
         Assert.Equal(1130.00m, result.GrossAmount);
     }
+
+    [Fact]
+    public void Test_CountryPack_Singapore_StandardGst_9PercentExample()
+    {
+        // Authority: Inland Revenue Authority of Singapore (IRAS) — $100.00 excl. GST + 9% GST = $109.00 incl. GST
+        // Source: https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/current-gst-rates
+        // Source: https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/invoicing-price-display-and-record-keeping/invoicing-customers
+        var result = _service.EvaluateOrder("sg", 100.00m, "123456789A");
+
+        Assert.True(result.IsCompliant);
+        Assert.Equal("sg", result.CountryCode);
+        Assert.Equal(0.09m, result.TaxRate);
+        Assert.Equal(9.00m, result.TaxAmount);
+        Assert.Equal(109.00m, result.GrossAmount);
+        Assert.Contains("SG-IRAS-GST-STANDARD-RATE", result.AppliedRules);
+        Assert.Empty(result.Violations);
+    }
+
+    [Fact]
+    public void Test_CountryPack_Singapore_SubtotalMethod_3PensExample()
+    {
+        // Authority: Inland Revenue Authority of Singapore (IRAS) — Subtotal method: 3 pens x $1.28 = $3.84 -> 9% GST $0.35 -> $4.19
+        // Source: https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/invoicing-price-display-and-record-keeping/invoicing-customers
+        var result = _service.EvaluateOrder("sg", 3.84m, "M21234567K");
+
+        Assert.True(result.IsCompliant);
+        Assert.Equal(0.09m, result.TaxRate);
+        Assert.Equal(0.35m, result.TaxAmount);
+        Assert.Equal(4.19m, result.GrossAmount);
+        Assert.Empty(result.Violations);
+    }
+
+    [Fact]
+    public void Test_CountryPack_Singapore_InvoiceOver1000_RejectsMissingGstRegNumber()
+    {
+        // Authority: Inland Revenue Authority of Singapore (IRAS) — Full Tax Invoice required above SGD 1,000 incl. GST with supplier GST reg no.
+        // Source: https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/invoicing-price-display-and-record-keeping/invoicing-customers
+        var result = _service.EvaluateOrder("sg", 1000.00m, uidNumber: null);
+
+        Assert.False(result.IsCompliant);
+        Assert.Equal(90.00m, result.TaxAmount);
+        Assert.Equal(1090.00m, result.GrossAmount);
+        Assert.Single(result.Violations);
+        Assert.Contains("SGD 1000.00", result.Violations[0]);
+    }
+
+    [Fact]
+    public void Test_CountryPack_Singapore_RegistrationThresholdAndInvariants()
+    {
+        // Authority: Inland Revenue Authority of Singapore (IRAS) — Compulsory GST registration > SGD 1,000,000 taxable turnover
+        // Source: https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-registration-deregistration/do-i-need-to-register-for-gst
+        var pack = _service.GetPack("sg");
+        var regRule = pack.Rules.Single(r => r.Id == "SG-IRAS-GST-REGISTRATION-THRESHOLD");
+        Assert.Equal(1000000.0, double.Parse(regRule.Values["compulsory_registration_threshold_sgd"].ToString()!));
+
+        // 100 deterministic operations verify Net + Tax == Gross invariant and evaluation idempotency
+        var rng = new Random(20261203);
+        for (int i = 0; i < 100; i++)
+        {
+            var net = Math.Round((decimal)(rng.Next(100, 200000)) / 100m, 2);
+            var first = _service.EvaluateOrder("sg", net, "123456789A");
+            var second = _service.EvaluateOrder("sg", net, "123456789A");
+            Assert.Equal(first.NetAmount + first.TaxAmount, first.GrossAmount);
+            Assert.Equal(first.TaxAmount, second.TaxAmount);
+            Assert.Equal(first.GrossAmount, second.GrossAmount);
+        }
+    }
+
+    [Fact]
+    public async Task Test_CountryPack_HttpEndpoint_EvaluateOrder_Singapore()
+    {
+        // Authority: Inland Revenue Authority of Singapore (IRAS)
+        // Source: https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/current-gst-rates
+        var request = new OrderComplianceRequest("sg", 100.0m, "123456789A", "SGD");
+        var response = await _client.PostAsJsonAsync("/api/countryrules/evaluate", request);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var result = await response.Content.ReadFromJsonAsync<RuleEvaluationResult>();
+        Assert.NotNull(result);
+        Assert.True(result.IsCompliant);
+        Assert.Equal("sg", result.CountryCode);
+        Assert.Equal(109.00m, result.GrossAmount);
+    }
 }
