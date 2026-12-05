@@ -267,4 +267,89 @@ public class CountryPackTests : IDisposable
         Assert.Equal("sg", result.CountryCode);
         Assert.Equal(109.00m, result.GrossAmount);
     }
+
+    [Fact]
+    public void Test_CountryPack_NewZealand_StandardGst_15PercentExample()
+    {
+        // Authority: Inland Revenue (Te Tari Taake) — $100 plus GST (15%) for a total of $115
+        // Source: https://www.ird.govt.nz/gst/charging-gst
+        var result = _service.EvaluateOrder("nz", 100.00m, "123-456-789");
+
+        Assert.True(result.IsCompliant);
+        Assert.Equal("nz", result.CountryCode);
+        Assert.Equal(0.15m, result.TaxRate);
+        Assert.Equal(15.00m, result.TaxAmount);
+        Assert.Equal(115.00m, result.GrossAmount);
+        Assert.Contains("NZ-IRD-GST-STANDARD-RATE", result.AppliedRules);
+        Assert.Empty(result.Violations);
+    }
+
+    [Fact]
+    public void Test_CountryPack_NewZealand_TaxableSupply_UnderVsOver200()
+    {
+        // Authority: Inland Revenue (Te Tari Taake) — Seller GST number not required for supplies <= NZD 200.00, required above NZD 200.00
+        // Source: https://www.ird.govt.nz/gst/tax-invoices-for-gst/how-taxable-supply-information-for-gst-works
+        var atBoundary = _service.EvaluateOrder("nz", 173.91m, uidNumber: null);
+        Assert.True(atBoundary.IsCompliant);
+        Assert.Equal(26.09m, atBoundary.TaxAmount);
+        Assert.Equal(200.00m, atBoundary.GrossAmount);
+        Assert.Empty(atBoundary.Violations);
+
+        var over = _service.EvaluateOrder("nz", 200.00m, uidNumber: null);
+        Assert.False(over.IsCompliant);
+        Assert.Equal(30.00m, over.TaxAmount);
+        Assert.Equal(230.00m, over.GrossAmount);
+        Assert.Single(over.Violations);
+        Assert.Contains("NZD 200.00", over.Violations[0]);
+    }
+
+    [Fact]
+    public void Test_CountryPack_NewZealand_RegistrationThresholdAndInvariants()
+    {
+        // Authority: Inland Revenue (Te Tari Taake) — Compulsory GST registration at NZD 60,000 annual taxable activity turnover
+        // Source: https://www.ird.govt.nz/gst/registering-for-gst
+        var pack = _service.GetPack("nz");
+        var regRule = pack.Rules.Single(r => r.Id == "NZ-IRD-GST-REGISTRATION-THRESHOLD");
+        Assert.Equal(60000.0, double.Parse(regRule.Values["compulsory_registration_threshold_nzd"].ToString()!));
+
+        var rng = new Random(20261205);
+        for (int i = 0; i < 100; i++)
+        {
+            var net = Math.Round((decimal)(rng.Next(100, 200000)) / 100m, 2);
+            var first = _service.EvaluateOrder("nz", net, "123-456-789");
+            var second = _service.EvaluateOrder("nz", net, "123-456-789");
+            Assert.Equal(first.NetAmount + first.TaxAmount, first.GrossAmount);
+            Assert.Equal(first.TaxAmount, second.TaxAmount);
+            Assert.Equal(first.GrossAmount, second.GrossAmount);
+        }
+    }
+
+    [Fact]
+    public void Test_CountryPack_NewZealand_CountryChosenNeverAssumed()
+    {
+        // Authority: Inland Revenue (Te Tari Taake)
+        // Source: https://www.ird.govt.nz/gst/charging-gst
+        var ex = Assert.Throws<ArgumentException>(() => _service.EvaluateOrder("nz", 100.00m, "123-456-789", "XX"));
+        Assert.Contains("Unsupported region code 'XX'", ex.Message);
+
+        var globalResult = _service.EvaluateOrder("global", 100.00m, null);
+        Assert.Equal(0.0m, globalResult.TaxRate);
+        Assert.Equal(100.00m, globalResult.GrossAmount);
+    }
+
+    [Fact]
+    public async Task Test_CountryPack_HttpEndpoint_EvaluateOrder_NewZealand()
+    {
+        // Authority: Inland Revenue (Te Tari Taake)
+        // Source: https://www.ird.govt.nz/gst/charging-gst
+        var request = new OrderComplianceRequest("nz", 100.0m, "123-456-789", "NZD");
+        var response = await _client.PostAsJsonAsync("/api/countryrules/evaluate", request);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var result = await response.Content.ReadFromJsonAsync<RuleEvaluationResult>();
+        Assert.NotNull(result);
+        Assert.True(result.IsCompliant);
+        Assert.Equal("nz", result.CountryCode);
+        Assert.Equal(115.00m, result.GrossAmount);
+    }
 }

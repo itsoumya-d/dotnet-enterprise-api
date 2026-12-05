@@ -1,0 +1,36 @@
+[
+  {
+    "id": "NZ-IRD-GST-STANDARD-RATE",
+    "domain": "tax",
+    "what_it_decides": "New Zealand standard Goods and Services Tax (GST) rate of 15% on taxable supplies of goods and services in NZD.",
+    "values": {
+      "standard_rate": 0.15,
+      "currency": "NZD"
+    },
+    "source_url": "https://www.ird.govt.nz/gst/charging-gst",
+    "checked_on": "2026-12-05"
+  },
+  {
+    "id": "NZ-IRD-TAXABLE-SUPPLY-INFO-THRESHOLD",
+    "domain": "invoicing",
+    "what_it_decides": "Inland Revenue taxable supply information rules: for supplies of NZD 200.00 or less only the seller's name or trade name is required; for supplies over NZD 200.00 the seller's GST registration number is required.",
+    "values": {
+      "taxable_supply_low_value_max_nzd": 200.0,
+      "require_tax_id": true,
+      "currency": "NZD"
+    },
+    "source_url": "https://www.ird.govt.nz/gst/tax-invoices-for-gst/how-taxable-supply-information-for-gst-works",
+    "checked_on": "2026-12-05"
+  },
+  {
+    "id": "NZ-IRD-GST-REGISTRATION-THRESHOLD",
+    "domain": "registration",
+    "what_it_decides": "Compulsory New Zealand GST registration threshold of NZD 60,000 turnover in the last 12 months or expected in the next 12 months from taxable activity.",
+    "values": {
+      "compulsory_registration_threshold_nzd": 60000.0,
+      "currency": "NZD"
+    },
+    "source_url": "https://www.ird.govt.nz/gst/registering-for-gst",
+    "checked_on": "2026-12-05"
+  }
+]

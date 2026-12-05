@@ -54,6 +54,29 @@
       "jurisdiction": "GLOBAL"
     }
   ],
+  "nz": [
+    {
+      "id": "NZ-IRD-GST-STANDARD-RATE",
+      "official_authority": "Inland Revenue (Te Tari Taake)",
+      "url": "https://www.ird.govt.nz/gst/charging-gst",
+      "retrieved_at": "2026-12-05",
+      "jurisdiction": "NZ"
+    },
+    {
+      "id": "NZ-IRD-TAXABLE-SUPPLY-INFO-THRESHOLD",
+      "official_authority": "Inland Revenue (Te Tari Taake)",
+      "url": "https://www.ird.govt.nz/gst/tax-invoices-for-gst/how-taxable-supply-information-for-gst-works",
+      "retrieved_at": "2026-12-05",
+      "jurisdiction": "NZ"
+    },
+    {
+      "id": "NZ-IRD-GST-REGISTRATION-THRESHOLD",
+      "official_authority": "Inland Revenue (Te Tari Taake)",
+      "url": "https://www.ird.govt.nz/gst/registering-for-gst",
+      "retrieved_at": "2026-12-05",
+      "jurisdiction": "NZ"
+    }
+  ],
   "sg": [
     {
       "id": "SG-IRAS-GST-STANDARD-RATE",
