@@ -13,7 +13,7 @@ public interface ICountryRuleService
 
 public class CountryRuleService : ICountryRuleService
 {
-    private static readonly string[] Supported = ["global", "at", "ca", "sg"];
+    private static readonly string[] Supported = ["global", "at", "ca", "sg", "nz"];
     private readonly string _packsRoot;
 
     public CountryRuleService()
@@ -62,6 +62,7 @@ public class CountryRuleService : ICountryRuleService
         decimal? smallInvoiceExclusiveMax = null;
         decimal? taxIdRequiredInclusiveMin = null;
         decimal? simplifiedInvoiceMaxSgd = null;
+        decimal? taxableSupplyLowValueMaxNzd = null;
         bool requireTaxId = false;
         string currency = "EUR";
         var provincialRates = new Dictionary<string, decimal>(StringComparer.OrdinalIgnoreCase);
@@ -85,6 +86,9 @@ public class CountryRuleService : ICountryRuleService
 
             if (TryReadDecimal(rule.Values, "simplified_invoice_max_sgd", out var sgThresh))
                 simplifiedInvoiceMaxSgd = sgThresh;
+
+            if (TryReadDecimal(rule.Values, "taxable_supply_low_value_max_nzd", out var nzThresh))
+                taxableSupplyLowValueMaxNzd = nzThresh;
 
             if (TryReadBool(rule.Values, "require_uid", out var reqUid))
                 requireTaxId = reqUid;
@@ -133,6 +137,10 @@ public class CountryRuleService : ICountryRuleService
                     ? $"full Tax Invoice (gross {currency} {grossAmount:F2} exceeds simplified-invoice limit {currency} {simplifiedInvoiceMaxSgd.Value:F2})"
                     : "Simplified Tax Invoice";
                 violations.Add($"Supplier GST registration number is required on a Singapore IRAS {docType}.");
+            }
+            else if (taxableSupplyLowValueMaxNzd.HasValue && grossAmount > taxableSupplyLowValueMaxNzd.Value)
+            {
+                violations.Add($"Gross order amount {currency} {grossAmount:F2} exceeds taxable supply threshold {currency} {taxableSupplyLowValueMaxNzd.Value:F2}; seller GST registration number is required per Inland Revenue NZ.");
             }
         }
 

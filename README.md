@@ -124,15 +124,17 @@ OrdersApi supports modular statutory compliance rule packs loaded dynamically by
 | `at` | Austria | 20% VAT | > EUR 400.00 | UStG 1994 § 10, § 11, RKSV | 2026-11-30 |
 | `ca` | Canada | 5% GST (13%–15% HST by province) | >= CAD 100.00 | Excise Tax Act (CRA GST/HST & ITC rules) | 2026-12-02 |
 | `sg` | Singapore | 9% GST | Simplified <= SGD 1,000.00 (GST reg required) | IRAS GST Rate & Invoicing Rules | 2026-12-03 |
+| `nz` | New Zealand | 15% GST | Taxable Supply Info > NZD 200.00 (GST reg required) | Inland Revenue GST & Taxable Supply Information Rules | 2026-12-05 |
 | `global` | Baseline Global | 0% | None | W3C / ISO 20022 fallback | 2026-11-30 |
 
-*Rules as of 2026-12-03.* *Not legal or tax advice - check the official source.* Canonical government and tax authority sources are locked in `sources.lock.json`.
+*Rules as of 2026-12-05.* *Not legal or tax advice - check the official source.* Canonical government and tax authority sources are locked in `sources.lock.json`.
 
 ### Not covered yet
 
 - Provincial sales taxes (BC PST, Manitoba RST, Saskatchewan PST) and Revenu Québec QST rules (published on separate provincial revenue authority portals).
 - CRA Quick Method of accounting, Special Quick Method for public service bodies, and sector-specific zero-rated/exempt supply schedules.
 - Singapore IRAS GST InvoiceNow transmission rules, Reverse Charge / Overseas Vendor Registration thresholds, Beverage Container Return Scheme (BCRS) deposit exclusions, and zero-rated international service schedules.
+- New Zealand IRD buyer-details requirement for taxable supplies over NZD 1,000, zero-rated (0%) supplies, exempt supplies, land/property sales, secondhand goods, imported goods/services, buyer-created taxable supply information, and supply correction information.
 
 ### Endpoints
 
