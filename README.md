@@ -100,6 +100,17 @@ curl -s -X POST localhost:5000/openbanking/v1/payments \
 dotnet test OrdersApi.slnx
 ```
 
+## Benchmark (`bench/`)
+
+Fixed-workload latency and throughput across core endpoints (`python3 bench/run_bench.py --iterations 100 --out results/2026-12-07.md`, 15-request warmup, Release build + SQLite, saved in [`results/2026-12-07.md`](results/2026-12-07.md)):
+
+| Endpoint | Requests | Pass | p50 (ms) | p95 (ms) | Throughput (req/s) |
+|---|---:|---:|---:|---:|---:|
+| `GET /healthz` | 100 | 100/100 | 0.22 | 0.30 | 4052.4 |
+| `POST /api/orders` | 100 | 100/100 | 1.00 | 1.30 | 942.4 |
+| `POST /api/countryrules/evaluate` | 100 | 100/100 | 0.35 | 0.43 | 2739.3 |
+| `POST /openbanking/v1/payments` | 100 | 100/100 | 0.35 | 0.56 | 2569.3 |
+
 Fifteen integration tests cover the orders flow (6), Open Banking (3) and
 tenant integrations (6): API-key rejection, tenant creation, idempotent event
 enqueue, conflict on changed payload, successful dispatch, and dead-letter
