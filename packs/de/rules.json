@@ -1,0 +1,37 @@
+[
+  {
+    "id": "DE-USTG-1980-VAT-STANDARD",
+    "domain": "tax",
+    "what_it_decides": "German standard Value Added Tax (Umsatzsteuer) rate of 19% (reduced rate 7% for Annex 2 supplies) pursuant to UStG Section 12(1)-(2).",
+    "values": {
+      "standard_rate": 0.19,
+      "reduced_rate": 0.07,
+      "currency": "EUR"
+    },
+    "source_url": "https://www.gesetze-im-internet.de/ustg_1980/__12.html",
+    "checked_on": "2026-12-11"
+  },
+  {
+    "id": "DE-USTDV-1980-SMALL-INVOICE-250",
+    "domain": "invoicing",
+    "what_it_decides": "Small-value invoices (Kleinbetragsrechnungen) up to EUR 250.00 gross may omit recipient details and supplier VAT ID; invoices exceeding EUR 250.00 gross require full invoicing details pursuant to UStDV Section 33 and UStG Section 14.",
+    "values": {
+      "small_invoice_max_eur": 250.0,
+      "require_uid": true,
+      "currency": "EUR"
+    },
+    "source_url": "https://www.gesetze-im-internet.de/ustdv_1980/__33.html",
+    "checked_on": "2026-12-11"
+  },
+  {
+    "id": "DE-USTG-1980-EINVOICE-EN16931",
+    "domain": "e_invoicing",
+    "what_it_decides": "Structured electronic invoices in Germany must conform to European standard EN 16931 (Directive 2014/55/EU) or interoperable extraction formats pursuant to UStG Section 14(1).",
+    "values": {
+      "structured_format_standard": "EN-16931",
+      "directive": "2014/55/EU"
+    },
+    "source_url": "https://www.gesetze-im-internet.de/ustg_1980/__14.html",
+    "checked_on": "2026-12-11"
+  }
+]
