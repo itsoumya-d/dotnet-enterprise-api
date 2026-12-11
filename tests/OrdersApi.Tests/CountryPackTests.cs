@@ -352,4 +352,65 @@ public class CountryPackTests : IDisposable
         Assert.Equal("nz", result.CountryCode);
         Assert.Equal(115.00m, result.GrossAmount);
     }
+
+    [Fact]
+    public void Test_CountryPack_Germany_StandardVat_Calculates19Percent()
+    {
+        // Authority: Bundesministerium der Justiz (UStG § 12 Abs. 1 - 19% standard rate)
+        // Source: https://www.gesetze-im-internet.de/ustg_1980/__12.html
+        var result = _service.EvaluateOrder("de", 100.0m, "DE123456789");
+
+        Assert.True(result.IsCompliant);
+        Assert.Equal("de", result.CountryCode);
+        Assert.Equal(0.19m, result.TaxRate);
+        Assert.Equal(19.00m, result.TaxAmount);
+        Assert.Equal(119.00m, result.GrossAmount);
+        Assert.Contains("DE-USTG-1980-VAT-STANDARD", result.AppliedRules);
+        Assert.Empty(result.Violations);
+    }
+
+    [Fact]
+    public void Test_CountryPack_Germany_SmallInvoice250Boundary_PermitsWithoutUid()
+    {
+        // Authority: Bundesministerium der Justiz (UStDV § 33 Rechnungen über Kleinbeträge <= EUR 250.00 gross)
+        // Source: https://www.gesetze-im-internet.de/ustdv_1980/__33.html
+        // Net 210.08 + 19% VAT (39.92) = EUR 250.00 gross (<= EUR 250.00 threshold)
+        var result = _service.EvaluateOrder("de", 210.08m, uidNumber: null);
+
+        Assert.True(result.IsCompliant);
+        Assert.Equal(39.92m, result.TaxAmount);
+        Assert.Equal(250.00m, result.GrossAmount);
+        Assert.Empty(result.Violations);
+    }
+
+    [Fact]
+    public void Test_CountryPack_Germany_InvoiceOver250_RejectsMissingUid()
+    {
+        // Authority: Bundesministerium der Justiz (UStG § 14 / UStDV § 33 > EUR 250.00 gross)
+        // Sources: https://www.gesetze-im-internet.de/ustdv_1980/__33.html and https://www.gesetze-im-internet.de/ustg_1980/__14.html
+        // Net 220.00 + 19% VAT (41.80) = EUR 261.80 gross (> EUR 250.00 threshold)
+        var result = _service.EvaluateOrder("de", 220.00m, uidNumber: null);
+
+        Assert.False(result.IsCompliant);
+        Assert.Equal(261.80m, result.GrossAmount);
+        Assert.Single(result.Violations);
+        Assert.Contains("EUR 250.00", result.Violations[0]);
+        Assert.Contains("UStDV § 33", result.Violations[0]);
+    }
+
+    [Fact]
+    public async Task Test_CountryPack_HttpEndpoint_EvaluateOrder_Germany()
+    {
+        // Authority: Bundesministerium der Justiz (UStG § 12 Abs. 1)
+        // Source: https://www.gesetze-im-internet.de/ustg_1980/__12.html
+        var request = new OrderComplianceRequest("de", 100.0m, "DE123456789");
+        var response = await _client.PostAsJsonAsync("/api/countryrules/evaluate", request);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var result = await response.Content.ReadFromJsonAsync<RuleEvaluationResult>();
+        Assert.NotNull(result);
+        Assert.True(result.IsCompliant);
+        Assert.Equal("de", result.CountryCode);
+        Assert.Equal(119.00m, result.GrossAmount);
+    }
 }

@@ -99,5 +99,28 @@
       "retrieved_at": "2026-12-03",
       "jurisdiction": "SG"
     }
+  ],
+  "de": [
+    {
+      "id": "DE-USTG-1980-VAT-STANDARD",
+      "official_authority": "Bundesministerium der Justiz (UStG § 12)",
+      "url": "https://www.gesetze-im-internet.de/ustg_1980/__12.html",
+      "retrieved_at": "2026-12-11",
+      "jurisdiction": "DE"
+    },
+    {
+      "id": "DE-USTDV-1980-SMALL-INVOICE-250",
+      "official_authority": "Bundesministerium der Justiz (UStDV § 33)",
+      "url": "https://www.gesetze-im-internet.de/ustdv_1980/__33.html",
+      "retrieved_at": "2026-12-11",
+      "jurisdiction": "DE"
+    },
+    {
+      "id": "DE-USTG-1980-EINVOICE-EN16931",
+      "official_authority": "Bundesministerium der Justiz (UStG § 14)",
+      "url": "https://www.gesetze-im-internet.de/ustg_1980/__14.html",
+      "retrieved_at": "2026-12-11",
+      "jurisdiction": "DE"
+    }
   ]
 }

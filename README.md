@@ -136,9 +136,10 @@ OrdersApi supports modular statutory compliance rule packs loaded dynamically by
 | `ca` | Canada | 5% GST (13%–15% HST by province) | >= CAD 100.00 | Excise Tax Act (CRA GST/HST & ITC rules) | 2026-12-02 |
 | `sg` | Singapore | 9% GST | Simplified <= SGD 1,000.00 (GST reg required) | IRAS GST Rate & Invoicing Rules | 2026-12-03 |
 | `nz` | New Zealand | 15% GST | Taxable Supply Info > NZD 200.00 (GST reg required) | Inland Revenue GST & Taxable Supply Information Rules | 2026-12-05 |
+| `de` | Germany | 19% VAT (7% reduced) | Kleinbetragsrechnung > EUR 250.00 (USt-IdNr./Steuernummer required) | UStG §§ 12, 14 (EN 16931) & UStDV § 33 | 2026-12-11 |
 | `global` | Baseline Global | 0% | None | W3C / ISO 20022 fallback | 2026-11-30 |
 
-*Rules as of 2026-12-05.* *Not legal or tax advice - check the official source.* Canonical government and tax authority sources are locked in `sources.lock.json`.
+*Rules as of 2026-12-11.* *Not legal or tax advice - check the official source.* Canonical government and tax authority sources are locked in `sources.lock.json`.
 
 ### Not covered yet
 
@@ -146,6 +147,7 @@ OrdersApi supports modular statutory compliance rule packs loaded dynamically by
 - CRA Quick Method of accounting, Special Quick Method for public service bodies, and sector-specific zero-rated/exempt supply schedules.
 - Singapore IRAS GST InvoiceNow transmission rules, Reverse Charge / Overseas Vendor Registration thresholds, Beverage Container Return Scheme (BCRS) deposit exclusions, and zero-rated international service schedules.
 - New Zealand IRD buyer-details requirement for taxable supplies over NZD 1,000, zero-rated (0%) supplies, exempt supplies, land/property sales, secondhand goods, imported goods/services, buyer-created taxable supply information, and supply correction information.
+- Germany small-business exemption thresholds (§ 19 UStG Kleinunternehmerregelung), § 12(2) Annex 2 reduced-rate product schedules, reverse-charge supplies (§ 13b UStG), and B2B e-invoicing transitional deadlines (§ 27 UStG).
 
 ### Endpoints
 

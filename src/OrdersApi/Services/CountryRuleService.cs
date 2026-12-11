@@ -13,7 +13,7 @@ public interface ICountryRuleService
 
 public class CountryRuleService : ICountryRuleService
 {
-    private static readonly string[] Supported = ["global", "at", "ca", "sg", "nz"];
+    private static readonly string[] Supported = ["global", "at", "ca", "sg", "nz", "de"];
     private readonly string _packsRoot;
 
     public CountryRuleService()
@@ -125,7 +125,14 @@ public class CountryRuleService : ICountryRuleService
         {
             if (smallInvoiceExclusiveMax.HasValue && grossAmount > smallInvoiceExclusiveMax.Value)
             {
-                violations.Add($"Gross order amount {currency} {grossAmount:F2} exceeds small-invoice threshold {currency} {smallInvoiceExclusiveMax.Value:F2} pursuant to UStG 1994 § 11; Austrian UID number is required.");
+                if (string.Equals(pack.CountryCode, "de", StringComparison.OrdinalIgnoreCase))
+                {
+                    violations.Add($"Gross order amount {currency} {grossAmount:F2} exceeds small-invoice threshold {currency} {smallInvoiceExclusiveMax.Value:F2} pursuant to UStDV § 33 / UStG § 14; German Steuernummer or USt-IdNr. is required.");
+                }
+                else
+                {
+                    violations.Add($"Gross order amount {currency} {grossAmount:F2} exceeds small-invoice threshold {currency} {smallInvoiceExclusiveMax.Value:F2} pursuant to UStG 1994 § 11; Austrian UID number is required.");
+                }
             }
             else if (taxIdRequiredInclusiveMin.HasValue && grossAmount >= taxIdRequiredInclusiveMin.Value)
             {
