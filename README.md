@@ -70,6 +70,29 @@ The Open Banking flow is intentionally small but exercises the controls that mat
 
 The local defaults are deliberately safe: no cloud credentials are required, and the Cosmos/Service Bus adapters no-op when unconfigured. This is a reference implementation, not a production payment system.
 
+## AI-Assisted Dead-Letter Triage
+
+`AiTriageService` (`src/OrdersApi/Services/AiTriageService.cs`) routes dead-lettered integration events through an **injected** AI model contract (`IAiTriageModel` - no HTTP client, no key, no hidden network in the service) and returns exactly one validated suggestion per event with the next action.
+
+- Bounded batch (`AiTriageOptions.MaxBatchSize`, default 20) and a per-event timeout (default 5 s) via a linked cancellation token, so a slow model never stalls the batch.
+- Model output is untrusted: strict JSON parse, category must be a known `TriageCategory`, confidence must be finite in 0..1, rationale non-blank. Anything else is counted as `Rejected` and downgraded to `ManualReview`; confidence below `MinConfidence` also downgrades to `ManualReview`.
+- Transport failures (exception or timeout) fall back deterministically from the last error text (timeout → `RetryNow`, payload/json → `FixPayload`, 401/403/auth → `ContactTenant`, exhausted → `Escalate`, else `ManualReview`), with a rationale that says what to do next.
+- Invariant: `Suggestions.Count == Requested` and `Triaged + Fallback == Requested`.
+
+```csharp
+var service = new AiTriageService(myModel, new AiTriageOptions { MaxBatchSize = 20, MinConfidence = 0.6 });
+var report = await service.TriageDeadLettersAsync([
+    new AiTriageRequest("evt-1", "tenant-a", "invoice.created", 3, "upstream timeout"),
+]);
+Console.WriteLine($"{report.Triaged} triaged, {report.Fallback} fallback, {report.Rejected} rejected");
+```
+
+Measured with `dotnet test OrdersApi.slnx --filter AiTriageService`: `0/9` before (the types did not exist) → `9/9` after, covering the normal batch, empty input, malformed requests, the batch and confidence boundaries, a throwing model, garbage model answers, a slow model past its timeout, and a fixed-seed property test over 25 random requests.
+
+### Limits
+- Triage only suggests: it never re-dispatches, replays or edits events; the existing integration endpoints do that after a human or workflow acts on the suggestion.
+- The prompt is plain text and the answer contract is enforced by validation, not by a structured-output API; model choice stays with the injected implementation.
+
 ## Run
 
 ```bash
