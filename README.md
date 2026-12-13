@@ -190,3 +190,12 @@ curl -X POST http://localhost:5000/api/countryrules/evaluate \
   -d '{"countryCode": "ca", "netAmount": 1000.0, "uidNumber": "123456789RT0001", "regionCode": "ON"}'
 ```
 
+## Enterprise AI Workflow Trust & Governance Gate
+
+After this, engineers integrating LLM proposals with enterprise systems can enforce grounded citation verification, unapproved PII-export blocking, confidence fallback paths, and high-value human review gates from one command (`dotnet test OrdersApi.slnx --filter EnterpriseWorkflowTrustGateTests`) or via `POST /api/workflow-trust/evaluate` and `GET /api/workflow-trust/eval`.
+
+- **Measured Eval Suite (`RunTrustEvalSuite` / `EnterpriseWorkflowTrustGateTests`):** `4/12` unguarded auto-execute baseline -> `12/12` fixed enterprise workflow trust cases passing (`AutoExecute`, `HumanReview`, `FallbackRule`, `Blocked`), with deterministic SHA-256 audit digests.
+
+### Workflow Trust Limits
+- Validates proposed actions against caller-supplied `EnterpriseContextRecord` citation indexes and injected `IEnterpriseWorkflowAgent` probes in process without dialing external policy stores or live vector databases directly.
+

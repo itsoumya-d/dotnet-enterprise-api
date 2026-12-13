@@ -20,6 +20,7 @@ builder.Services.AddSingleton<BusinessCentralIntegrationService>();
 builder.Services.AddSingleton<SreReliabilityService>();
 builder.Services.AddSingleton<EnergyTradingRiskService>();
 builder.Services.AddSingleton<ICountryRuleService, CountryRuleService>();
+builder.Services.AddSingleton<EnterpriseWorkflowTrustGateService>();
 builder.Services.AddSingleton<IIntegrationDispatcher, NoopIntegrationDispatcher>();
 builder.Services.AddSingleton<IEventPublisher>(services =>
 {
