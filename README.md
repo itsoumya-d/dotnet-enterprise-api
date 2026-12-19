@@ -199,3 +199,12 @@ After this, engineers integrating LLM proposals with enterprise systems can enfo
 ### Workflow Trust Limits
 - Validates proposed actions against caller-supplied `EnterpriseContextRecord` citation indexes and injected `IEnterpriseWorkflowAgent` probes in process without dialing external policy stores or live vector databases directly.
 
+## How it stays current
+
+`scripts/watch.py` checks every official `url` in `sources.lock.json` daily via `.github/workflows/watch.yml` (`0 6 * * *` UTC and `workflow_dispatch`), strips HTML markup, hashes normalized text with SHA-256, and writes `watch/<country>/<YYYY-MM-DD>.json` plus `watch/latest.json` only when a source hash changes.
+
+- **Run locally:** `python3 scripts/watch.py` (always exits `0`; unreachable or slow pages are listed in the JSON run summary and retried tomorrow).
+- **Runtime warning:** `SourceWatchService` reads `RuleWatch.Country` and `RuleWatch.TimeZone` (defaulting to the system time zone) from `appsettings.json` and warns when a pack's `checked_on` date is older than the newest source change in `watch/latest.json`.
+- **Human approval:** The workflow never edits `packs/*/rules.json` automatically; it commits the dated snapshot and opens a GitHub issue (`Source changed: <country>`) for a human reviewer to approve every rule change.
+
+
