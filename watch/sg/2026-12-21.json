@@ -1,0 +1,38 @@
+[
+  {
+    "date": "2026-12-21",
+    "country": "sg",
+    "id": "SG-IRAS-GST-STANDARD-RATE",
+    "url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/current-gst-rates",
+    "old_hash": "a1b214fc4201dde7ae7d482db8c90649bcf61973242a4a614ab8b765d3dcf934",
+    "new_hash": "e776e180f1b2ad4908a2fce5675ed91cf78d4b21b7c96b1c9f6af945a73222b8",
+    "changed_lines": [
+      "-Overview of GST e-Filing Process",
+      "+Overview of GST Filing Process"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "country": "sg",
+    "id": "SG-IRAS-TAX-INVOICE-SIMPLIFIED",
+    "url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/invoicing-price-display-and-record-keeping/invoicing-customers",
+    "old_hash": "670381b8acedef25d771a75d4fbf7c14a0696b9f7466085a217b3ef99bab2ad5",
+    "new_hash": "f5dba23f52e871b26de75ac71b16544c66e1de12b416ae67b9d027875c9d474a",
+    "changed_lines": [
+      "-Overview of GST e-Filing Process",
+      "+Overview of GST Filing Process"
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "country": "sg",
+    "id": "SG-IRAS-GST-REGISTRATION-THRESHOLD",
+    "url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-registration-deregistration/do-i-need-to-register-for-gst",
+    "old_hash": "63dfa304e3237e947014a9ce19edd145725c1355629ef9bd7879460ef28a8169",
+    "new_hash": "7cf9481452cd5a3ca2557bcfd875868d94fa6d79337651a468f5763d54e0901f",
+    "changed_lines": [
+      "-Overview of GST e-Filing Process",
+      "+Overview of GST Filing Process"
+    ]
+  }
+]
