@@ -1,0 +1,26 @@
+[
+  {
+    "date": "2026-12-22",
+    "country": "nz",
+    "id": "NZ-IRD-GST-REGISTRATION-THRESHOLD",
+    "url": "https://www.ird.govt.nz/gst/registering-for-gst",
+    "old_hash": "455117020fdb73c30c1bd2e1aac12dd3240c6cf2b9c077614a48ec30a44f9ad6",
+    "new_hash": "015145009e65242df264207cfe23292d08e051e5f56238bd81805d11dc846be9",
+    "changed_lines": [
+      "-Employing staff Dates",
+      "+GST Dates",
+      "-Employer deductions payment due for 16 to 31 December for large employers.",
+      "+Your GST return and payment is due for the taxable period ending 30 November.",
+      "-20",
+      "-Employer deductions payment due for December for small to medium employers.",
+      "-JAN",
+      "-20",
+      "-Your FBT quarterly return and payment are due for the period ending 31 December if you have a March balance date.",
+      "+28",
+      "+Your GST return and payment is due for the taxable period ending 31 December.",
+      "+MAR",
+      "+1",
+      "+Your GST return and payment is due for the taxable period ending 31 January."
+    ]
+  }
+]

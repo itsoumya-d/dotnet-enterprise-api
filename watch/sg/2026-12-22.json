@@ -1,0 +1,35 @@
+[
+  {
+    "date": "2026-12-22",
+    "country": "sg",
+    "id": "SG-IRAS-GST-STANDARD-RATE",
+    "url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/current-gst-rates",
+    "old_hash": "e776e180f1b2ad4908a2fce5675ed91cf78d4b21b7c96b1c9f6af945a73222b8",
+    "new_hash": "240b4876ae0c05f46677b9ad45cd984a07281dc40108abf515b773dc329c422f",
+    "changed_lines": [
+      "+Buying goods from overseas"
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "country": "sg",
+    "id": "SG-IRAS-TAX-INVOICE-SIMPLIFIED",
+    "url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/invoicing-price-display-and-record-keeping/invoicing-customers",
+    "old_hash": "f5dba23f52e871b26de75ac71b16544c66e1de12b416ae67b9d027875c9d474a",
+    "new_hash": "1ada2f94daf649c1de6af0cd0a452c18cc939209a4bfc0668948d61fbc0cdeda",
+    "changed_lines": [
+      "+Buying goods from overseas"
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "country": "sg",
+    "id": "SG-IRAS-GST-REGISTRATION-THRESHOLD",
+    "url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-registration-deregistration/do-i-need-to-register-for-gst",
+    "old_hash": "7cf9481452cd5a3ca2557bcfd875868d94fa6d79337651a468f5763d54e0901f",
+    "new_hash": "272c1c795edcc2aaa3646d6e9ecf9d7d2acad81d91f670f66501a91b068f1f72",
+    "changed_lines": [
+      "+Buying goods from overseas"
+    ]
+  }
+]
