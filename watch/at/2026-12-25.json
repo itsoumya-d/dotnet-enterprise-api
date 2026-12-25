@@ -1,0 +1,16 @@
+[
+  {
+    "date": "2026-12-25",
+    "country": "at",
+    "id": "AT-RKSV-2015-CASH-REGISTER",
+    "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=20009390",
+    "old_hash": "3613cadcb22bd0afb5e66394bd8bfbdbaab1c59a410da36fa8cd6ad33604e315",
+    "new_hash": "57d4cbcea40b258ea968f25fa7eca4b50faf1c84973c656f351f301169ef0ede",
+    "changed_lines": [
+      "-RIS - Registrierkassensicherheitsverordnung - Bundesrecht konsolidiert, Fassung vom 24.12.2026",
+      "+RIS - Registrierkassensicherheitsverordnung - Bundesrecht konsolidiert, Fassung vom 25.12.2026",
+      "-Bundesrecht konsolidiert: Gesamte Rechtsvorschrift f\u00fcr Registrierkassensicherheitsverordnung, Fassung vom 24.12.2026",
+      "+Bundesrecht konsolidiert: Gesamte Rechtsvorschrift f\u00fcr Registrierkassensicherheitsverordnung, Fassung vom 25.12.2026"
+    ]
+  }
+]
