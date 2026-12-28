@@ -1,0 +1,83 @@
+[
+  {
+    "date": "2026-12-28",
+    "country": "sg",
+    "id": "SG-IRAS-GST-STANDARD-RATE",
+    "url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/current-gst-rates",
+    "old_hash": "e64bcdb87182975a1785c3f9ff9eb0e632260977a52830c3c4e597f7076cd38f",
+    "new_hash": "ea29a5dbc85bbc807c85782d7d5af72e46a549f46350e28ce6ddfaea685d8850",
+    "changed_lines": [
+      "-Apply/Manage GIRO Plan",
+      "+Apply/ Reactivate GIRO",
+      "-View GIRO Plan",
+      "+View/ Manage GIRO Plan",
+      "-Progressive Wage Credit Scheme \u2013 Eligibility Search and Breakdown Request",
+      "-Senior Employment Credit, Enabling Employment Credit and CPF Transition Offset \u2013 Eligibility Search and Breakdown Request",
+      "-Uplifting Employment Credit (UEC) - Eligibility Search and Breakdown Request",
+      "-GST Registered Business Search",
+      "+Search GST-Registered Business",
+      "-File GST Return/ Edit Past Return",
+      "+File/ Edit/ View GST Return",
+      "-Update Notice Preferences (Businesses)",
+      "-Retrieve GST Returns/ Assessments for ASK Review",
+      "+Update Notification Preference",
+      "+Retrieve GST Returns/ Assessments Figures",
+      "-Update GST Contact Details",
+      "+Update Contact Details for GST"
+    ]
+  },
+  {
+    "date": "2026-12-28",
+    "country": "sg",
+    "id": "SG-IRAS-TAX-INVOICE-SIMPLIFIED",
+    "url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/invoicing-price-display-and-record-keeping/invoicing-customers",
+    "old_hash": "71903aeced7544f1f2204f2816073fe0e1f722ac68ab4b8229dc47095d2632eb",
+    "new_hash": "5252f8f6ec55e99d66a30ed18630ca2e9ed2170c0d957f9d4cf62ee1c50a0314",
+    "changed_lines": [
+      "-Apply/Manage GIRO Plan",
+      "+Apply/ Reactivate GIRO",
+      "-View GIRO Plan",
+      "+View/ Manage GIRO Plan",
+      "-Progressive Wage Credit Scheme \u2013 Eligibility Search and Breakdown Request",
+      "-Senior Employment Credit, Enabling Employment Credit and CPF Transition Offset \u2013 Eligibility Search and Breakdown Request",
+      "-Uplifting Employment Credit (UEC) - Eligibility Search and Breakdown Request",
+      "-GST Registered Business Search",
+      "+Search GST-Registered Business",
+      "-File GST Return/ Edit Past Return",
+      "+File/ Edit/ View GST Return",
+      "-Update Notice Preferences (Businesses)",
+      "-Retrieve GST Returns/ Assessments for ASK Review",
+      "+Update Notification Preference",
+      "+Retrieve GST Returns/ Assessments Figures",
+      "-Update GST Contact Details",
+      "+Update Contact Details for GST"
+    ]
+  },
+  {
+    "date": "2026-12-28",
+    "country": "sg",
+    "id": "SG-IRAS-GST-REGISTRATION-THRESHOLD",
+    "url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-registration-deregistration/do-i-need-to-register-for-gst",
+    "old_hash": "efdee10fada7406ab4c852a89279652f8233419158503180880938f90584d9f9",
+    "new_hash": "3898f47c26cae29d6489d310c9ad508d173fe09d69663242f01df81e14246e30",
+    "changed_lines": [
+      "-Apply/Manage GIRO Plan",
+      "+Apply/ Reactivate GIRO",
+      "-View GIRO Plan",
+      "+View/ Manage GIRO Plan",
+      "-Progressive Wage Credit Scheme \u2013 Eligibility Search and Breakdown Request",
+      "-Senior Employment Credit, Enabling Employment Credit and CPF Transition Offset \u2013 Eligibility Search and Breakdown Request",
+      "-Uplifting Employment Credit (UEC) - Eligibility Search and Breakdown Request",
+      "-GST Registered Business Search",
+      "+Search GST-Registered Business",
+      "-File GST Return/ Edit Past Return",
+      "+File/ Edit/ View GST Return",
+      "-Update Notice Preferences (Businesses)",
+      "-Retrieve GST Returns/ Assessments for ASK Review",
+      "+Update Notification Preference",
+      "+Retrieve GST Returns/ Assessments Figures",
+      "-Update GST Contact Details",
+      "+Update Contact Details for GST"
+    ]
+  }
+]
