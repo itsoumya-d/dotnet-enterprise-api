@@ -1,0 +1,24 @@
+[
+  {
+    "date": "2026-12-29",
+    "country": "nz",
+    "id": "NZ-IRD-GST-REGISTRATION-THRESHOLD",
+    "url": "https://www.ird.govt.nz/gst/registering-for-gst",
+    "old_hash": "015145009e65242df264207cfe23292d08e051e5f56238bd81805d11dc846be9",
+    "new_hash": "fea3db0db4478d764f9a4c81ddf0dcc653987603d4de1121bc87b7fb39ff0277",
+    "changed_lines": [
+      "-GST Dates",
+      "+Income tax Dates",
+      "-Your GST return and payment is due for the taxable period ending 30 November.",
+      "+AIM instalments are due if you have a March balance date.",
+      "+JAN",
+      "+15",
+      "+Provisional tax payments are due if you have a March balance date and use the standard, estimation or ratio options.",
+      "-Your GST return and payment is due for the taxable period ending 31 December.",
+      "-MAR",
+      "-1",
+      "-Your GST return and payment is due for the taxable period ending 31 January.",
+      "+AIM instalments are due if you file GST monthly and have a March balance date."
+    ]
+  }
+]

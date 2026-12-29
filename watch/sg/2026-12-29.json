@@ -1,0 +1,57 @@
+[
+  {
+    "date": "2026-12-29",
+    "country": "sg",
+    "id": "SG-IRAS-GST-STANDARD-RATE",
+    "url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/current-gst-rates",
+    "old_hash": "ea29a5dbc85bbc807c85782d7d5af72e46a549f46350e28ce6ddfaea685d8850",
+    "new_hash": "a00c6495f53e963db3a41ca1d0e80c7c8f39aea083a3ad8b7cd6c1f3b58f2d1b",
+    "changed_lines": [
+      "-After Filing Form C-S/ Form C-S (Lite)/ Form C",
+      "+After filing Form C-S/ Form C-S (Lite)/ Form C",
+      "-GST: General Guide for Businesses (PDF, 728KB)",
+      "+GST: General Guide for Businesses (PDF, 711KB)"
+    ]
+  },
+  {
+    "date": "2026-12-29",
+    "country": "sg",
+    "id": "SG-IRAS-TAX-INVOICE-SIMPLIFIED",
+    "url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/invoicing-price-display-and-record-keeping/invoicing-customers",
+    "old_hash": "5252f8f6ec55e99d66a30ed18630ca2e9ed2170c0d957f9d4cf62ee1c50a0314",
+    "new_hash": "eb4165f6219f58c56745710be97a2e2fdf1601e945ebfbee9d2df724aa7a88ca",
+    "changed_lines": [
+      "-After Filing Form C-S/ Form C-S (Lite)/ Form C",
+      "+After filing Form C-S/ Form C-S (Lite)/ Form C",
+      "-GST: Guide on Exemption of Investment Precious Metals (IPM) (PDF, 377KB)",
+      "+GST: Guide on Exemption of Investment Precious Metals (IPM) (PDF, 561KB)"
+    ]
+  },
+  {
+    "date": "2026-12-29",
+    "country": "sg",
+    "id": "SG-IRAS-GST-REGISTRATION-THRESHOLD",
+    "url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-registration-deregistration/do-i-need-to-register-for-gst",
+    "old_hash": "3898f47c26cae29d6489d310c9ad508d173fe09d69663242f01df81e14246e30",
+    "new_hash": "491431ea7e5fc34ffa6cb245b56a9c904bd8f93018a582b9b7a56dca161e2031",
+    "changed_lines": [
+      "-After Filing Form C-S/ Form C-S (Lite)/ Form C",
+      "+After filing Form C-S/ Form C-S (Lite)/ Form C",
+      "-Service Downtime for myTax Portal Enhancement",
+      "-Register for GST digital service will be unavailable from",
+      "-19 Dec 2026 (12:00AM) to 29 Dec 2026 (08:00AM)",
+      "-.",
+      "-Taxpayers who need to register for GST by the statutory deadlines between 19 Dec 2026 and 28 Dec 2026 can",
+      "-contact IRAS",
+      "-for assistance.",
+      "-GST Registration Calculator",
+      "+Check if Business Has to Register for GST",
+      "-Useful Links",
+      "-GST Registration Calculator (from 2019)",
+      "+Useful Links",
+      "+Check if Business Has to Register for GST",
+      "-Last updated 5 November 2026",
+      "+Last updated 29 December 2026"
+    ]
+  }
+]
