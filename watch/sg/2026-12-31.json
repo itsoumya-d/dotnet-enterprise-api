@@ -1,0 +1,59 @@
+[
+  {
+    "date": "2026-12-31",
+    "country": "sg",
+    "id": "SG-IRAS-GST-STANDARD-RATE",
+    "url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/current-gst-rates",
+    "old_hash": "40317739c27ba9af32f8c42c88f0103b327cccfb8151c0b2767ba34c83338f31",
+    "new_hash": "1ba2b33f6336f8c43972f373c5d5bfa8a1276e9edf21e5768fb2383ca1842852",
+    "changed_lines": [
+      "-Social Site",
+      "-Social Site",
+      "-Social Site",
+      "-Digital Gallery",
+      "-Life at IRAS",
+      "-Partnering for Progress (Resources)",
+      "+Careers",
+      "+Careers",
+      "+Careers"
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "country": "sg",
+    "id": "SG-IRAS-TAX-INVOICE-SIMPLIFIED",
+    "url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/basics-of-gst/invoicing-price-display-and-record-keeping/invoicing-customers",
+    "old_hash": "30f8eb5657c33bba8fcbd90c9d7bbb19f972d46dd9c48103a8387a240320a83e",
+    "new_hash": "c5e3d04988bbe92cb5901d91f3d8571736d1817534702569fb5b24834bb0f88b",
+    "changed_lines": [
+      "-Social Site",
+      "-Social Site",
+      "-Social Site",
+      "-Digital Gallery",
+      "-Life at IRAS",
+      "-Partnering for Progress (Resources)",
+      "+Careers",
+      "+Careers",
+      "+Careers"
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "country": "sg",
+    "id": "SG-IRAS-GST-REGISTRATION-THRESHOLD",
+    "url": "https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-registration-deregistration/do-i-need-to-register-for-gst",
+    "old_hash": "2ddd2e90ed63672174c69a05910ad298e492935fc3a905a68eafa4680d5b1de9",
+    "new_hash": "e94d2cfde463ca045590cf134fb420395f94a6ed057ec338b13611a1194f9c5c",
+    "changed_lines": [
+      "-Social Site",
+      "-Social Site",
+      "-Social Site",
+      "-Digital Gallery",
+      "-Life at IRAS",
+      "-Partnering for Progress (Resources)",
+      "+Careers",
+      "+Careers",
+      "+Careers"
+    ]
+  }
+]
